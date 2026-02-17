@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task</title>
+  </head>
+  <body>
+    <input id="taskInput" type="text" placeholder="Enter task" />
+    <button id="addBtn">check</button>
+    <ul id="taskList"></ul>
+    <p>Total tasks: <span id="taskCount">0</span></p>
+  </body>
+  <script>
+    const Input = document.getElementById("taskInput");
+    const checkBtn = document.getElementById("addBtn");
+
+    checkBtn.addEventListener("click", () => {
+      const taskText = Input.value.trim();
+      try {
+        if (taskText.length < 8) {
+          throw new Error("Task must be at least 8 characters long.");
+        }
+        console.log("✅ Valid input:", taskText);
+      } catch (error) {
+        console.error("❌ Invalid input:", error.message);
+      }
+    });
+  </script>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" placeholder="Enter message" id="message" />
+    <button id="sendBtn">Send</button>
+  </body>
+</html>
+<script>
+  let secretMessage = secret("Hello, World!");
+  function secret(message) {
+    return {
+       updateMessage: function(message){
+        secretMessage = message;
+        return message;
+      },
+       readMessage:function() {
+        return secretMessage;
+      }
+    }
+  }
+  const secretMessagee= secret("hiii");
+  console.log(secretMessagee.readMessage(),secretMessagee.updateMessage("Hiiii"));
+</script>
